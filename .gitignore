@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[oc]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environment
+.env
+.venv/
+venv/
+
+# UV
+.uv/
+
+# Model cache (large files)
+models/
+
+# Data output
+data/output/*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+data/output/*
+!data/output/.gitkeep

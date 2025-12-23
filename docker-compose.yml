@@ -1,0 +1,28 @@
+services:
+  asr:
+    container_name: asr
+    build: .
+    ipc: host                    # Share host IPC namespace for PyTorch shared memory
+    ulimits:
+      memlock: -1                # Unlimited locked memory for CUDA
+      stack: 67108864            # 64MB stack as recommended by NVIDIA
+    ports:
+      - "8002:8002"
+    environment:
+      - HF_HOME=/app/models
+      - ASR_CACHE_DIR=/app/models
+      - ASR_DEVICE=cuda
+    volumes:
+      - ./models:/app/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
